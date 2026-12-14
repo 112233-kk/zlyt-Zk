@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智链云途 · 四端业务流程</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e7f0f2; color: #17343c; font: 15px/1.55 "Microsoft YaHei", system-ui, sans-serif; }
+    main { display: grid; gap: 14px; width: min(100%, 952px); margin: auto; padding: 16px; }
+    section { --accent: #146b68; margin: 0; padding: 25px 28px; border-radius: 14px; background: #f7fbfc; border: 1px solid #c7dcdf; }
+    .customer { --accent: #17625f; }
+    .courier { --accent: #155f74; }
+    .driver { --accent: #4a5289; }
+    .admin { --accent: #824d26; }
+    header { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: 28px; line-height: 1.25; color: var(--accent); }
+    h2 { margin-bottom: 3px; font-size: 16px; }
+    .kind { margin: 2px 0 0; color: #475f67; font-size: 13px; white-space: nowrap; }
+    .purpose { margin-top: 7px; color: #435e64; }
+    ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0; margin: 20px 0 0; list-style: none; }
+    li { position: relative; padding: 12px 13px; border: 1px solid #d1e0e2; border-top: 3px solid var(--accent); border-radius: 7px; background: white; }
+    li:not(:last-child)::after { position: absolute; top: 23px; right: -20px; color: var(--accent); font-size: 17px; content: "→"; }
+    li p { color: #45616a; font-size: 14px; }
+    .entry { margin-top: 13px; padding-top: 10px; border-top: 1px solid #d8e5e7; color: #49636b; font-size: 13px; }
+    @media(max-width: 620px) {
+      main { padding: 9px; }
+      section { padding: 16px; }
+      header { flex-wrap: wrap; }
+      ol { grid-template-columns: 1fr; gap: 6px; }
+      li:not(:last-child)::after { content: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="customer" id="customer">
+    <header><h1>客户端 · 寄件与查件</h1><p class="kind">微信小程序 · 业务流程图</p></header>
+    <p class="purpose">面向寄件用户，记录寄收信息并查看物流进度。</p>
+    <ol>
+      <li><h2>填写寄件信息</h2><p>选择寄件人与收件人，填写物品信息。</p></li>
+      <li><h2>查询运费并提交</h2><p>查看费用，确认寄件订单后等待取件。</p></li>
+      <li><h2>查看订单</h2><p>查询订单详情和物流轨迹。</p></li>
+    </ol>
+    <p class="entry">仓库对应模块　<code>chain-cloud-ms-web-customer</code></p>
+  </section>
+  <section class="courier" id="courier">
+    <header><h1>快递员端 · 取派件</h1><p class="kind">Android · 业务流程图</p></header>
+    <p class="purpose">面向快递员，处理分配到个人的取件和派件任务。</p>
+    <ol>
+      <li><h2>查看待办任务</h2><p>查看任务列表与详细信息。</p></li>
+      <li><h2>上门取件</h2><p>核对寄件信息，登记取件结果。</p></li>
+      <li><h2>派件并登记签收</h2><p>更新签收或拒收状态。</p></li>
+    </ol>
+    <p class="entry">仓库对应模块　<code>chain-cloud-ms-web-courier</code></p>
+  </section>
+  <section class="driver" id="driver">
+    <header><h1>司机端 · 运输任务</h1><p class="kind">Android · 业务流程图</p></header>
+    <p class="purpose">面向运输司机，查看运单并记录提货、交付和车辆状态。</p>
+    <ol>
+      <li><h2>查看运输任务</h2><p>查看作业详情和关联运单。</p></li>
+      <li><h2>确认提货</h2><p>登记提货结果，运输途中上报位置。</p></li>
+      <li><h2>确认交付</h2><p>交付后按流程办理回车登记。</p></li>
+    </ol>
+    <p class="entry">仓库对应模块　<code>chain-cloud-ms-web-driver</code></p>
+  </section>
+  <section class="admin" id="admin">
+    <header><h1>管理端 · 物流运营</h1><p class="kind">PC Web · 业务流程图</p></header>
+    <p class="purpose">面向运营和调度人员，维护基础资料，跟进物流任务。</p>
+    <ol>
+      <li><h2>查看订单与运单</h2><p>查询订单、运单及各环节进度。</p></li>
+      <li><h2>管理作业任务</h2><p>统筹取派件任务和运输任务。</p></li>
+      <li><h2>维护机构与线路</h2><p>管理机构、运输线路与调度配置。</p></li>
+    </ol>
+    <p class="entry">仓库对应模块　<code>chain-cloud-ms-web-manager</code></p>
+  </section>
+</main>
+</body>
+</html>

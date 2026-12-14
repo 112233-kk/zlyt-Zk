@@ -1,1 +1,91 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>智链云途架构图</title><style>*{box-sizing:border-box}body{margin:0;color:#122c3d;background:#eef4f6;font:16px "Microsoft YaHei",system-ui,sans-serif}header{background:#102f43;color:#fff;padding:24px 52px;display:flex;align-items:center;justify-content:space-between}header strong{font-size:23px}header span{color:#c5dbe4}main{margin:auto;width:min(1120px,94vw);padding:37px 20px}h1{font-size:38px;margin:0 0 12px;letter-spacing:-1px}p{line-height:1.65;color:#456171;margin:7px 0}h2{margin:0 0 14px;font-size:21px}.box{margin-top:23px;border:1px solid #d7e3ea;background:#fff;border-radius:12px;padding:22px}form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}label{display:grid;gap:6px;font-weight:600;font-size:14px}label:first-child{flex:1}input,button,select{font:inherit;padding:10px 12px;border:1px solid #bbcfda;border-radius:7px;background:#fff;color:#1e3543}button{background:#0b6d65;color:white;border-color:#0b6d65;cursor:pointer;font-weight:650}.title{display:flex;justify-content:space-between;gap:10px;align-items:center}.tag{font-weight:650;color:#0b665d;background:#e4f4ef;border-radius:20px;padding:5px 10px;font-size:13px}.results{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}.trail{padding-left:22px;color:#335469;line-height:1.65;margin:5px 0}.result-title{font-size:25px;margin:0;font-weight:700;color:#0a665c}.evidence{border-top:1px solid #dce8ec;padding-top:10px;margin-top:12px;line-height:1.5}.empty{color:#4b5e6d}.mock{font-size:13px;color:#567384;margin-top:20px}@media(max-width:700px){header{padding:16px 21px}main{padding:24px 0}.results{grid-template-columns:1fr}}body{background:#fff}main{max-width:none;width:auto;padding:40px 55px}.stages{display:flex;align-items:center;gap:9px;margin:27px 0}.stage{border:1px solid #b8d0da;background:#f2f8fa;flex:1;border-radius:10px;padding:18px 10px;min-height:94px;text-align:center;display:grid;gap:9px;align-content:center}.arrow{color:#0b6d65;font-size:23px}.stage b{font-size:16px}.stage span{font-size:14px;color:#435e6d}.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}.notes .box{margin:0}</style><main><h1>智链云途架构</h1><p>物流微服务与智能体</p><section class="stages"><div class="stage"><b>业务入口</b><span>Java 网关与 AIGC</span></div><span class="arrow">→</span><div class="stage"><b>智能体 API</b><span>OpenFeign／FastAPI</span></div><span class="arrow">→</span><div class="stage"><b>编排与决策</b><span>LangGraph 推荐流程</span></div><span class="arrow">→</span><div class="stage"><b>外部依赖</b><span>范围服务／高德 MCP</span></div><span class="arrow">→</span><div class="stage"><b>数据与状态</b><span>Neo4j／Redis</span></div></section><div class="notes"><div class="box"><b>请求与响应</b><p>Agent 节点处理地址、范围、评分、决策和报告。</p></div><div class="box"><b>状态依赖</b><p>Redis 保存停止标记，Neo4j 支撑 Java 线路查询。</p></div></div></main></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智链云途 · 平台架构</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf4f5; color: #132f3a; font: 15px/1.5 "Microsoft YaHei", system-ui, sans-serif; }
+    main { max-width: 1240px; margin: auto; padding: 34px 42px 36px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: 32px; line-height: 1.25; }
+    h2 { font-size: 16px; }
+    header p { color: #42606a; margin-top: 6px; }
+    .layer { display: grid; grid-template-columns: 142px 1fr; align-items: stretch; gap: 12px; }
+    .label { display: flex; align-items: center; padding: 13px 15px; border-radius: 9px; background: #173d4b; color: white; }
+    .items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .items.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tile { padding: 10px 11px; border: 1px solid #cbdde0; border-radius: 9px; background: white; }
+    .tile strong { display: block; font-size: 15px; color: #163b44; }
+    .tile span { display: block; margin-top: 2px; color: #415d65; font-size: 14px; }
+    .route { min-height: 22px; text-align: center; color: #086966; font-weight: 700; }
+    .route-detail { display: block; margin: 8px 0; padding: 4px 8px; text-align: center; color: #075650; border: 1px solid #bcd9d6; border-radius: 6px; background: #e4f2ef; font-weight: 700; }
+    .gateway { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 15px; padding: 10px 13px; }
+    .foot { margin-top: 14px; padding: 12px 14px; border: 1px solid #bcdbd6; border-radius: 9px; background: #e2f1ee; color: #244f4d; }
+    .foot p { margin-top: 4px; }
+    @media (max-width: 850px) {
+      main { padding: 24px 15px; }
+      .layer { grid-template-columns: 1fr; gap: 5px; }
+      .items, .items.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>智链云途 · 平台架构</h1>
+    <p>物流四端、Java 微服务与网点推荐智能体</p>
+  </header>
+  <div class="route" aria-hidden="true"></div>
+  <section class="layer">
+    <h2 class="label">四端入口</h2>
+    <div class="items">
+      <div class="tile"><strong>客户端</strong><span>寄件、查件和地址簿</span></div>
+      <div class="tile"><strong>快递员端</strong><span>取件、派件和任务处理</span></div>
+      <div class="tile"><strong>司机端</strong><span>运输任务与执行进度</span></div>
+      <div class="tile"><strong>管理端</strong><span>订单、调度、机构和线路</span></div>
+    </div>
+  </section>
+  <div class="route" aria-hidden="true">↓</div>
+  <section class="layer">
+    <h2 class="label">网关与接口层</h2>
+    <div class="tile gateway"><strong>Spring Cloud Gateway</strong><span>登录鉴权、按角色路由，经各端 Web 服务进入业务模块</span></div>
+  </section>
+  <div class="route" aria-hidden="true">↓</div>
+  <section class="layer">
+    <h2 class="label">Java 业务服务</h2>
+    <div class="items wide">
+      <div class="tile"><strong>物流业务</strong><span>订单、运费、运输、调度、轨迹</span></div>
+      <div class="tile"><strong>基础服务</strong><span>作业范围、机构、用户与鉴权</span></div>
+      <div class="tile"><strong>AIGC 服务</strong><span>接收业务请求，代理调用智能体</span></div>
+    </div>
+  </section>
+  <div class="route-detail">Java AIGC 通过 OpenFeign 调用 FastAPI · 智能体通过作业范围服务查询候选</div>
+  <section class="layer">
+    <h2 class="label">Python 智能体</h2>
+    <div class="items wide">
+      <div class="tile"><strong>FastAPI</strong><span>对话、SSE 流式响应与停止接口</span></div>
+      <div class="tile"><strong>LangGraph</strong><span>地址解析、候选查询、规则评分、决策和报告</span></div>
+      <div class="tile"><strong>高德 MCP</strong><span>协助解析地址并获取经纬度</span></div>
+    </div>
+  </section>
+  <div class="route" aria-hidden="true"></div>
+  <section class="layer">
+    <h2 class="label">数据与基础设施</h2>
+    <div class="items wide">
+      <div class="tile"><strong>MySQL</strong><span>订单等物流业务数据</span></div>
+      <div class="tile"><strong>MongoDB</strong><span>地理索引与网点作业范围查询</span></div>
+      <div class="tile"><strong>Neo4j</strong><span>机构和线路查询</span></div>
+      <div class="tile"><strong>Redis</strong><span>缓存及智能体停止标记</span></div>
+      <div class="tile"><strong>Nacos</strong><span>服务注册与配置管理</span></div>
+      <div class="tile"><strong>RabbitMQ</strong><span>物流任务与业务事件</span></div>
+    </div>
+  </section>
+  <section class="foot">
+    <h2>网点推荐链路</h2>
+    <p>解析地址 → 查询覆盖及相邻网点 → 规则评分 → 校验模型推荐的候选 ID → 输出报告。模型结果无效时回退到规则排名第一的候选。</p>
+  </section>
+</main>
+</body>
+</html>
